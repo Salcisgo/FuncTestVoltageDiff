@@ -1,10 +1,10 @@
 # Análisis de Voltajes de Batería - FuncTestVoltageDiff
 
-Script en Python para analizar y graficar lecturas de voltaje de celdas de batería desde archivos CSV de pruebas EOL (End of Line).
+Herramienta en Python con interfaz gráfica para analizar y graficar lecturas de voltaje de celdas de batería desde archivos CSV de pruebas EOL (End of Line).
 
 ## 📋 Descripción
 
-Este script lee archivos CSV de pruebas de batería y extrae dos tipos de mediciones de voltaje:
+Esta herramienta incluye tanto un script de línea de comandos como una interfaz gráfica de usuario (GUI) para leer archivos CSV de pruebas de batería y extraer dos tipos de mediciones de voltaje:
 - **Integrity Check - Cell Voltage ADBMS**: Mediciones del sistema ADBMS
 - **Integrity Check - Cell Voltage BQ - BB00_PGROUP**: Mediciones del sistema BQ
 
@@ -17,13 +17,16 @@ Analiza el segundo grupo de 12 celdas (celdas 13-24) y genera gráficas comparat
 
 ## 🚀 Características
 
-- ✅ Selección de archivo CSV mediante explorador de archivos
-- ✅ Análisis automático de 24 lecturas de voltaje (dos grupos de 12)
-- ✅ Gráficas con puntos ordenados de mayor a menor
-- ✅ Líneas de promedio y límites de tolerancia
-- ✅ Cálculo de desviaciones por celda
-- ✅ Etiquetas de grupo extraídas automáticamente
-- ✅ Comparación visual entre sistemas ADBMS y BQ
+- ✅ **Interfaz Gráfica Amigable**: GUI intuitiva con tkinter
+- ✅ **Entrada de Número de Serie**: Campo para agregar número de serie a las gráficas
+- ✅ **Selección Visual de Archivos**: Explorador de archivos integrado
+- ✅ **Log de Resultados en Tiempo Real**: Seguimiento del progreso del análisis
+- ✅ **Análisis automático de 24 lecturas de voltaje** (dos grupos de 12)
+- ✅ **Gráficas con puntos ordenados** de mayor a menor
+- ✅ **Líneas de promedio y límites de tolerancia**
+- ✅ **Cálculo de desviaciones por celda**
+- ✅ **Etiquetas de grupo extraídas automáticamente**
+- ✅ **Comparación visual entre sistemas ADBMS y BQ**
 
 ## 🛠️ Requisitos del Sistema
 
@@ -59,12 +62,24 @@ python -c "import matplotlib, numpy, tkinter; print('✅ Todas las librerías es
 
 ## 📖 Uso
 
-### Ejecución básica:
+### 🖥️ Interfaz Gráfica (Recomendado):
+```bash
+python voltage_analyzer_gui.py
+```
+
+**Pasos en la GUI:**
+1. **Seleccionar Archivo**: Click en "Seleccionar Archivo" para elegir tu CSV
+2. **Número de Serie**: Ingresa el número de serie (se extrae automáticamente del nombre del archivo si es posible)
+3. **Iniciar Análisis**: Click en "🚀 Iniciar Análisis"
+4. **Ver Resultados**: Los resultados se muestran en tiempo real en el panel inferior
+5. **Gráfica**: Se abre automáticamente una ventana con la gráfica generada
+
+### 💻 Línea de Comandos (Versión Original):
 ```bash
 python analisis_voltajes.py
 ```
 
-### Pasos del programa:
+**Pasos del programa:**
 1. Se abrirá un diálogo para seleccionar el archivo CSV
 2. Por defecto, se abre en la carpeta: `\\10.134.138.97\bb_eol_logs\EOL-2\8122025`
 3. Selecciona tu archivo CSV de pruebas
@@ -81,6 +96,7 @@ Integrity Check - Cell Voltage BQ - BB00_PGROUP3V,3.241,timestamp,status
 ## 📊 Salida del Programa
 
 ### Gráfica generada:
+- **Título**: Incluye el número de serie especificado
 - **Puntos azules**: Mediciones ADBMS
 - **Puntos rojos**: Mediciones BQ
 - **Líneas discontinuas**: Promedios de cada sistema
@@ -140,9 +156,11 @@ pip install matplotlib numpy
 
 ```
 FuncTestVoltageDiff/
-├── analisis_voltajes.py    # Script principal
-├── README.md              # Este archivo
-└── requirements.txt       # Dependencias (opcional)
+├── voltage_analyzer_gui.py    # Interfaz gráfica (RECOMENDADO)
+├── analisis_voltajes.py       # Script de línea de comandos
+├── README.md                  # Este archivo
+├── requirements.txt           # Dependencias
+└── LICENSE                    # Licencia MIT
 ```
 
 ## 🤝 Contribuciones
